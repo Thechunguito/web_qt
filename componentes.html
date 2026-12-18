@@ -24,40 +24,40 @@
         <div class="ancho pagina">
             <p class="etiqueta">Catálogo de Qt Widgets</p>
             <h1>Componentes de una interfaz</h1>
-            <p>Prueba los controles del navegador para entender su función. Cada ficha indica cómo se llama el widget equivalente en Qt y qué señal o método puedes usar en C++.</p>
+            <p>Para el buscador hacen falta un botón, dos campos de texto y una etiqueta. Aquí se explica qué hace cada uno y qué otros controles ofrece Qt Designer.</p>
             <div class="fichas">
                 <article>
-                    <div class="control"><a class="boton" href="tutorial.html#acciones">Ver acciones →</a></div>
+                    <p class="etiqueta">Botón</p>
                     <h2>QPushButton</h2>
                     <p>Ejecuta una acción al pulsarlo. Conecta <code>clicked()</code> con el método que debe responder.</p>
                 </article>
                 <article>
-                    <div class="control"><input type="range" min="0" max="255" value="163" aria-label="Canal azul entre 0 y 255"></div>
+                    <p class="etiqueta">Deslizador</p>
                     <h2>QSlider</h2>
                     <p>Ajusta un valor dentro de un intervalo. El selector RGB recibe <code>valueChanged(int)</code> al desplazar cada canal.</p>
                 </article>
                 <article>
-                    <div class="control"><select aria-label="Distribución"><option>Horizontal</option><option>Vertical</option><option>Cuadrícula</option></select></div>
+                    <p class="etiqueta">Lista desplegable</p>
                     <h2>QComboBox</h2>
                     <p>Permite elegir una opción de una lista. Lee <code>currentText()</code> para recuperar la selección.</p>
                 </article>
                 <article>
-                    <div class="control"><input aria-label="Ejemplo de entrada" placeholder="Escribe una palabra"></div>
+                    <p class="etiqueta">Campo de texto</p>
                     <h2>QLineEdit</h2>
                     <p>Recoge una sola línea. Al pulsar Intro emite <code>returnPressed()</code>, útil para iniciar una búsqueda.</p>
                 </article>
                 <article>
-                    <div class="control"><textarea rows="3" aria-label="Ejemplo de editor">Edita este texto y añade una línea.</textarea></div>
+                    <p class="etiqueta">Editor de texto</p>
                     <h2>QTextEdit</h2>
                     <p>Edita párrafos completos. Obtén el contenido con <code>toPlainText()</code> o busca una palabra con <code>find()</code>.</p>
                 </article>
                 <article>
-                    <div class="control"><span class="estado">✓ Archivo guardado</span></div>
+                    <p class="etiqueta">Etiqueta</p>
                     <h2>QLabel</h2>
                     <p>Muestra texto o imágenes. Usa <code>setText()</code> para informar del resultado de una acción.</p>
                 </article>
             </div>
-            <aside>
+            <aside class="aviso">
                 <h2>¿Designer o C++?</h2>
                 <p>Para organizar los controles visualmente, empieza por <a href="tutorial.html#diseno">Qt Designer</a>. Para crear un componente personalizado y dibujar en él, sigue el ejemplo del <a href="tutorial.html#widgets">lienzo en C++</a>.</p>
             </aside>

@@ -8,7 +8,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-.ancho { width: min(1120px, 90%); margin: auto; }
+.ancho { width: 90%; max-width: 1120px; margin: auto; }
 .pagina, .guia { padding: 56px 0; }
 h1, h2, h3, strong, dt { color: #152539; }
 h1, h2, h3 {
@@ -16,9 +16,10 @@ h1, h2, h3 {
     line-height: 1.14;
     letter-spacing: -0.035em;
 }
-h1 { font-size: clamp(36px, 4vw, 52px); }
-h2 { font-size: clamp(28px, 3vw, 40px); }
+h1 { font-size: 48px; }
+h2 { font-size: 36px; }
 h3 { font-size: 24px; margin-top: 32px; }
+h4 { color: #006c50; margin: 24px 0 10px; }
 p { margin: 0 0 16px; }
 ul, ol { padding-left: 24px; }
 li { margin-bottom: 10px; }
@@ -26,13 +27,12 @@ li::marker, h1 span { color: #007956; font-weight: bold; }
 figure { margin: 0; }
 img { display: block; width: 100%; height: auto; border-radius: 12px; }
 
-a, summary {
+a {
     color: #006c50;
     font-weight: 600;
-    cursor: pointer;
     transition: color .2s, background-color .2s;
 }
-a:hover, summary:hover { color: #123952; }
+a:hover { color: #123952; }
 :focus-visible { outline: 3px solid #337dc8; outline-offset: 3px; }
 .saltar { position: absolute; left: -9999px; }
 .saltar:focus { left: 10px; background: white; padding: 12px; z-index: 1; }
@@ -71,12 +71,12 @@ address { font-style: normal; }
     align-items: start;
 }
 .presentacion {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     align-items: center;
     padding: 68px 0;
     font-size: 18px;
 }
-.presentacion h1 { font-size: clamp(42px, 5vw, 68px); }
+.presentacion h1 { font-size: 58px; }
 h1 span { display: block; }
 .portada-imagen {
     border-radius: 12px;
@@ -127,13 +127,7 @@ h1 span { display: block; }
 .nombre-guia { margin-bottom: 36px; }
 section, h3 { scroll-margin-top: 28px; }
 section + section { margin-top: 42px; border-top: 1px solid #dfe7ea; padding-top: 42px; }
-section:target > h2 { animation: destacar 1.4s ease-out; }
-@keyframes destacar {
-    from { color: #007956; transform: translateX(6px); }
-    to { color: #152539; transform: translateX(0); }
-}
-
-dl, aside:not(.indice), .muestra {
+dl, .aviso, .muestra {
     padding: 22px;
     background: #f3f8f7;
     border-radius: 12px;
@@ -141,18 +135,18 @@ dl, aside:not(.indice), .muestra {
 dl { display: grid; grid-template-columns: 165px 1fr; gap: 14px; }
 dd { margin: 0; }
 dt { font-weight: 600; }
-aside:not(.indice) { border-left: 4px solid #00815c; margin: 28px 0; }
+.aviso { border-left: 4px solid #00815c; margin: 28px 0; }
 aside h3, aside p { margin: 0 0 8px; }
 
 /* Distribuciones y accesos */
 .esquemas, .ruta, .fichas, .galeria {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 16px;
     margin: 24px 0;
 }
 .esquemas figure, .captura, .muestra { text-align: center; font-size: 15px; }
-.captura img { margin-bottom: 8px; cursor: zoom-in; }
+.captura img { margin-bottom: 8px; }
 .esquemas figure div {
     height: 94px;
     display: grid;
@@ -172,34 +166,13 @@ aside h3, aside p { margin: 0 0 8px; }
 /* Componentes y galería */
 .fichas article {
     padding: 18px;
-    border: 1px solid #dae7e3;
+    background: #f3f8f7;
+    border-top: 3px solid #49c89a;
     border-radius: 14px;
 }
 .fichas h2 { font-size: 23px; margin: 18px 0 8px; }
 .fichas p { margin: 0; }
-.control {
-    background: #e9f8f2;
-    display: grid;
-    place-items: center;
-    padding: 14px;
-    min-height: 142px;
-    border-radius: 9px;
-}
-.control input, select, textarea {
-    min-width: 0;
-    width: 100%;
-    padding: 8px;
-    font: inherit;
-    border: 1px solid #799890;
-    border-radius: 6px;
-    accent-color: #007956;
-}
-textarea { resize: vertical; }
-.estado { color: #006248; font-weight: 600; }
-.galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
-.galeria figure > a { display: block; overflow: hidden; border-radius: 12px; }
-.galeria img { cursor: zoom-in; transition: transform .35s ease; }
-.galeria a:hover img, .galeria a:focus-visible img { transform: scale(1.035); }
+.galeria { grid-template-columns: 1fr 1fr; gap: 32px; }
 .galeria strong { display: block; font-size: 22px; margin-top: 10px; }
 
 /* Resultados de los ejercicios */
@@ -227,39 +200,12 @@ textarea { resize: vertical; }
 
 /* Lista de instalación */
 .componentes {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-    gap: 8px;
-    min-width: 0;
-    margin: 18px 0;
-    padding: 16px;
-    border: 1px solid #c9ded6;
-    border-radius: 12px;
-}
-
-.componentes legend {
-    color: #006c50;
-    font-weight: 600;
-    padding: 0 6px;
-}
-
-.componentes label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    columns: 2;
+    padding: 18px 36px;
     background: #f3f8f7;
-    border-radius: 6px;
-    padding: 9px;
-    cursor: pointer;
-    font-size: 15px;
+    border-radius: 10px;
 }
-
-.componentes input {
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-    accent-color: #007956;
-}
+.componentes li { break-inside: avoid; }
 
 /* Fragmentos de código */
 code, kbd { font: 0.93em Consolas, monospace; }
@@ -292,9 +238,6 @@ pre {
 .tipo { color: #70e7cd; }
 .cadena { color: #ffce8a; }
 .nota { color: #a4b9ce; }
-details { border-bottom: 1px solid #dfe7ea; padding: 14px 0; }
-details p { margin: 12px 0; }
-details + .boton { margin-top: 24px; }
 
 /* Tabletas y móviles */
 @media (max-width: 900px) {
@@ -304,18 +247,22 @@ details + .boton { margin-top: 24px; }
     .indice { position: static; max-height: none; }
     .barra { justify-content: center; }
     .menu { gap: 4px; justify-content: center; font-size: 15px; }
-    .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fichas { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
     body { font-size: 16px; }
+    h1, .presentacion h1 { font-size: 36px; }
+    h2 { font-size: 28px; }
     .menu { max-width: 310px; }
     .menu a { padding: 9px 7px; }
     dl { display: block; }
+    .componentes { columns: 1; }
     dd { margin-bottom: 12px; }
     .esquemas, .ruta, .fichas, .galeria { grid-template-columns: 1fr; }
     pre { padding: 12px; font-size: 14px; }
     footer .barra { flex-direction: column; gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    *, section:target > h2 { animation: none !important; transition: none !important; }
+    .portada-imagen { animation: none; }
+    a, .boton, .indice a { transition: none; }
 }
