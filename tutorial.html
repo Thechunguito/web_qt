@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tutorial | Qt C++ Hub</title>
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body id="inicio">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header>
+        <div class="ancho barra">
+            <a class="marca" href="index.html"><span>Qt</span> C++ Hub</a>
+            <nav class="menu" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="componentes.html">Componentes</a>
+                <a href="tutorial.html" aria-current="page">Tutorial</a>
+                <a href="galeria.html">Galería</a>
+                <a href="enlaces.html">Enlaces</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenido">
+        <div class="ancho guia">
+            <aside class="indice">
+                <nav aria-label="Índice del tutorial">
+                    <p class="etiqueta">En esta guía</p>
+                    <a href="#entorno">01 &nbsp; Configuración de entorno Qt5-12</a>
+                    <a href="#diseno">02 &nbsp; Qt Designer</a>
+                    <a href="#logica">03 &nbsp; Lógica y señales</a>
+                    <a href="#recursos">04 &nbsp; Recursos y estilos</a>
+                    <a href="#acciones">05 &nbsp; Menús y acciones</a>
+                    <a href="#eventos">06 &nbsp; Ratón y teclado</a>
+                    <a href="#widgets">07 &nbsp; Widgets propios</a>
+                    <a href="#ejercicios">08 &nbsp; Ejercicios resueltos</a>
+                </nav>
+            </aside>
+            <article>
+                <h1 class="nombre-guia">Tutorial de Qt Widgets</h1>
+                <section id="entorno">
+                    <p class="etiqueta">01 / Preparación</p>
+                    <h2>Configuración de entorno Qt5-12</h2>
+                    <p>Para esta práctica en Windows usaremos <strong>Qt 5.12.12, Qt Creator 5.0.2 y MinGW 7.3.0</strong>. Instala las bibliotecas de 32 y 64 bits como en la guía de la asignatura.</p>
+
+                    <h3>1. Descarga el instalador e inicia sesión</h3>
+                    <ol>
+                        <li>Abre el <a href="https://download.qt.io/archive/qt/5.12/5.12.12/">repositorio oficial de Qt 5.12.12 ↗</a>. Descarga <code>qt-opensource-windows-x86-5.12.12.exe</code> y ejecútalo.</li>
+                        <li>En la pantalla de bienvenida, introduce tu correo y contraseña de Qt. Si aún no tienes cuenta, pulsa <strong>Registrarse</strong> y completa el registro.</li>
+                        <li>Lee las obligaciones de Qt Open Source. Si aceptas las condiciones, marca la casilla correspondiente. Selecciona la opción de uso individual únicamente si utilizas Qt a título personal y no para una empresa.</li>
+                        <li>En <strong>Carpeta de instalación</strong>, usa <code>C:\Qt\Qt5.12.12</code>. La guía deja activada la asociación de los tipos de archivo habituales con Qt Creator. Pulsa <strong>Siguiente</strong>.</li>
+                    </ol>
+
+                    <h3>2. Selecciona los componentes</h3>
+                    <p>Despliega las dos ramas del instalador. Puedes marcar esta lista a medida que compruebes las opciones del instalador.</p>
+                    <fieldset class="componentes">
+                        <legend>Qt → Qt 5.12.12</legend>
+                        <label><input type="checkbox"> MinGW 7.3.0 32-bit</label>
+                        <label><input type="checkbox"> MinGW 7.3.0 64-bit</label>
+                        <label><input type="checkbox"> Qt Charts</label>
+                        <label><input type="checkbox"> Qt Data Visualization</label>
+                        <label><input type="checkbox"> Qt Purchasing</label>
+                        <label><input type="checkbox"> Qt Virtual Keyboard</label>
+                        <label><input type="checkbox"> Qt WebEngine</label>
+                        <label><input type="checkbox"> Qt Network Authorization</label>
+                        <label><input type="checkbox"> Qt WebGL Streaming Plugin</label>
+                        <label><input type="checkbox"> Qt Script (Deprecated)</label>
+                    </fieldset>
+                    <fieldset class="componentes">
+                        <legend>Developer and Designer Tools</legend>
+                        <label><input type="checkbox"> Qt Creator 5.0.2</label>
+                        <label><input type="checkbox"> Qt Creator 5.0.2 CDB Debugger Support</label>
+                    </fieldset>
+                    <p>La guía de instalación deja sin marcar MSVC, UWP, Android, Sources y Strawberry Perl. Los módulos adicionales de la lista reproducen el entorno de la asignatura. El buscador solo utiliza Qt Widgets.</p>
+
+                    <h3>3. Finaliza la instalación</h3>
+                    <p>Pulsa <strong>Siguiente</strong> y revisa los contratos de licencia. Si estás de acuerdo, marca la casilla de aceptación. Confirma los accesos directos del menú Inicio, pulsa <strong>Instalar</strong> y espera hasta que termine el proceso. Abre Qt Creator.</p>
+
+                    <p>Si aún no tienes un compilador, selecciona también MinGW 7.3.0 en <em>Developer and Designer Tools</em> para la arquitectura que vayas a utilizar.</p>
+                    <h3>Conoce Qt Creator</h3>
+                    <p>Qt Creator integra el editor, el explorador del proyecto, el compilador y el depurador. Abre un archivo <code>.cpp</code> para escribir código o un <code>.ui</code> para entrar en Designer. En la parte inferior puedes consultar la salida de compilación y los mensajes del programa.</p>
+                    <p>Para practicar C++ sin interfaz puedes elegir <em>Non-Qt Project → Plain C++ Application</em>. El asistente crea un <code>main.cpp</code> inicial. Para el buscador necesitamos la plantilla gráfica del siguiente paso.</p>
+                    <h3>Crea el proyecto Buscador</h3>
+                    <p>En Qt Creator sigue <strong>File → New File or Project → Applications → Qt Widgets Application</strong>. En otras versiones la ruta empieza por <em>File → New Project → Application (Qt)</em>.</p>
+                    <p>Escribe <strong>Buscador</strong>, selecciona <strong>qmake</strong> si aparece la elección del sistema de construcción y conserva la clase <code>MainWindow</code>. Activa <em>Generate form</em> y pulsa <em>Finish</em>.</p>
+                    <ul>
+                        <li><strong>QMainWindow</strong> es la base de este proyecto. Tiene un área central y admite menús, barras de herramientas y barra de estado.</li>
+                        <li><strong>QWidget</strong> sirve para una ventana sencilla o un componente reutilizable dentro de otra ventana.</li>
+                        <li><strong>QDialog</strong> sirve para tareas breves como editar preferencias y aceptar o cancelar los cambios.</li>
+                    </ul>
+
+                    <h3>¿Qué genera el asistente?</h3>
+                    <dl>
+                        <dt>Buscador.pro</dt><dd>Indica a qmake qué módulos usar y qué archivos procesar.</dd>
+                        <dt>main.cpp</dt><dd>Inicia la aplicación y muestra la ventana.</dd>
+                        <dt>mainwindow.h</dt><dd>Declara la clase, sus métodos y sus datos.</dd>
+                        <dt>mainwindow.cpp</dt><dd>Implementa el comportamiento de la ventana.</dd>
+                        <dt>mainwindow.ui</dt><dd>Guarda en XML el diseño visual de Qt Designer.</dd>
+                    </dl>
+                    <h3>Compila la plantilla</h3>
+                    <p>En el archivo <code>.pro</code>, <code>QT += widgets</code> añade los controles gráficos. <code>SOURCES</code> enumera las implementaciones, <code>HEADERS</code> las cabeceras y <code>FORMS</code> los formularios.</p>
+                    <p>Guarda los cambios y selecciona <strong>Build → Run qmake</strong> para generar el Makefile. La herramienta <code>make</code> sigue sus reglas para compilar los archivos y enlazarlos en un ejecutable. Compila con <kbd>Ctrl+B</kbd> y ejecuta con <kbd>Ctrl+R</kbd>. Debería aparecer una ventana vacía. Repite qmake cuando cambies la lista de archivos o los módulos.</p>
+                </section>
+
+                <section id="diseno">
+                    <p class="etiqueta">02 / Interfaz</p>
+                    <h2>Diseña la ventana en Qt Designer</h2>
+                    <p>Abre <code>mainwindow.ui</code> con doble clic. Arrastra los cuatro controles desde <em>Widget Box</em> hasta el área central. En el editor de propiedades, asigna a cada uno su <code>objectName</code> exacto.</p>
+                    <dl>
+                        <dt>QLineEdit</dt><dd><code>entrada</code> recoge el término de búsqueda en una sola línea.</dd>
+                        <dt>QPushButton</dt><dd><code>botonBuscar</code> inicia la búsqueda. Asigna «Buscar» a la propiedad <code>text</code>.</dd>
+                        <dt>QTextEdit</dt><dd><code>editor</code> permite escribir y seleccionar texto en varias líneas.</dd>
+                        <dt>QLabel</dt><dd><code>estado</code> comunica si se encontró el término. Deja su texto inicial vacío.</dd>
+                    </dl>
+                    <p>El nombre identifica el control en C++. Puedes cambiar el texto visible del botón sin alterar <code>ui-&gt;botonBuscar</code>. Si cambias su nombre, actualiza también las referencias en el código.</p>
+                    <figure class="captura">
+                        <a href="imagenes/widgeds.png"><img src="imagenes/widgeds.png" alt="Panel de widgets del modo Design a la izquierda y formulario vacío a la derecha" loading="lazy"></a>
+                        <figcaption>Arrastra los widgets del panel izquierdo al formulario. Pulsa la imagen para ampliarla.</figcaption>
+                    </figure>
+                    <h3>Distribuye los controles</h3>
+                    <div class="esquemas">
+                        <figure><div><i></i><i></i><i></i></div><figcaption>QHBoxLayout</figcaption></figure>
+                        <figure><div class="vertical"><i></i><i></i><i></i></div><figcaption>QVBoxLayout</figcaption></figure>
+                        <figure><div class="cuadricula"><i></i><i></i><i></i><i></i></div><figcaption>QGridLayout</figcaption></figure>
+                    </div>
+                    <ol>
+                        <li>Selecciona la entrada y el botón. Aplica <em>Lay Out Horizontally</em> para colocarlos en una fila.</li>
+                        <li>Coloca el editor debajo de la fila y la etiqueta al final. Selecciona <code>centralwidget</code> y aplica <em>Lay Out Vertically</em>. El editor aprovechará el alto disponible.</li>
+                        <li>Usa la vista previa de Designer o ejecuta el proyecto con <kbd>Ctrl+R</kbd> desde Qt Creator. Redimensiona la ventana para comprobar que los controles siguen visibles.</li>
+                    </ol>
+                    <p>Para alinear varias etiquetas con sus campos, usa una cuadrícula. Un espaciador horizontal o vertical absorbe espacio libre, por ejemplo para empujar un grupo de botones hacia la derecha.</p>
+                    <h3>Del formulario al código</h3>
+                    <p>Durante la compilación, <strong>uic</strong> (User Interface Compiler) transforma cada <code>.ui</code> en una cabecera <code>ui_*.h</code>. En este caso genera <code>ui_mainwindow.h</code>. La llamada <code>ui-&gt;setupUi(this)</code> crea los controles, aplica sus propiedades y organiza los layouts en la ventana actual. Edita el formulario original, porque la cabecera se regenera al compilar.</p>
+                </section>
+
+                <section id="logica">
+                    <p class="etiqueta">03 / Programación</p>
+                    <h2>Conecta la interfaz con C++</h2>
+                    <p><code>QApplication</code> prepara el entorno gráfico antes de crear los widgets. <code>show()</code> hace visible la ventana y <code>exec()</code> inicia el bucle de eventos. Este procesa clics, teclas y repintados hasta que la aplicación termina, normalmente al cerrar la última ventana.</p>
+                    <p>Un <code>QObject</code> destruye a sus hijos cuando se destruye. Los widgets del formulario pertenecen a la jerarquía de la ventana. El auxiliar <code>Ui::MainWindow</code> que creamos con <code>new</code> es independiente de esa jerarquía, por eso el destructor libera <code>ui</code>.</p>
+                    <h3>¿Qué sabe un objeto sobre sí mismo?</h3>
+                    <p>Cada <code>QObject</code> tiene identidad propia y no se puede copiar. En cambio, puedes copiar valores como <code>QString</code>, <code>QChar</code> y <code>QList</code>. Por eso la búsqueda guarda el texto en una variable y accede al editor mediante un puntero.</p>
+                    <p>La macro <code>Q_OBJECT</code> permite que <code>moc</code> genere el código del metaobjeto de la clase. Este describe su nombre, herencia, propiedades, señales, slots e información adicional. Consultar estos datos durante la ejecución se llama <strong>introspección</strong>.</p>
+                    <details>
+                        <summary>Prueba de introspección en el botón</summary>
+                        <p>Incluye <code>&lt;QDebug&gt;</code> al principio de <code>mainwindow.cpp</code>. Añade estas líneas después de <code>setupUi</code> y consulta la salida de la aplicación.</p>
+                        <div class="codigo">
+                        <div class="titulo">mainwindow.cpp · Constructor</div>
+                        <pre tabindex="0"><code><span class="clave">auto</span> boton = ui-&gt;botonBuscar;
+qDebug() &lt;&lt; boton-&gt;metaObject()-&gt;className();
+qDebug() &lt;&lt; boton-&gt;inherits(<span class="cadena">"QWidget"</span>);
+qDebug() &lt;&lt; boton-&gt;property(<span class="cadena">"text"</span>).toString();</code></pre>
+                    </div>
+                        <p>Deberías ver <code>QPushButton</code>, <code>true</code> y «Buscar». La primera respuesta identifica la clase, la segunda confirma la herencia y la tercera lee una propiedad.</p>
+                    </details>
+                    <h3>Señales y slots</h3>
+                    <p>Una señal anuncia un evento. Un slot es un método que puede responder a él. El botón emite <code>clicked</code> y el campo emite <code>returnPressed</code> al pulsar Intro. Puedes conectar ambas señales al mismo método.</p>
+                    <ul>
+                        <li><strong>Conexión visual.</strong> En Designer activa <em>Edit Signals/Slots</em> (F4). Arrastra desde el botón hasta el editor y elige <code>clicked()</code> y <code>clear()</code>. Prueba cómo se vacía el editor y elimina esa conexión antes de continuar.</li>
+                        <li><strong>Conexión explícita.</strong> En el constructor usa <code>QObject::connect</code> con cuatro argumentos en orden: emisor, señal, receptor y método.</li>
+                    </ul>
+                    <details>
+                        <summary>Prueba una conexión en el constructor</summary>
+                        <p>Después de <code>ui-&gt;setupUi(this);</code>, añade estas líneas en <code>mainwindow.cpp</code>. Escribe una frase en el editor, introduce una palabra y pulsa Intro o Buscar. Si existe una coincidencia en el texto, quedará seleccionada.</p>
+                        <div class="codigo">
+                            <div class="titulo">mainwindow.cpp · Señales del formulario</div>
+                            <pre tabindex="0"><code>connect(ui-&gt;entrada, &amp;<span class="tipo">QLineEdit</span>::returnPressed,
+        ui-&gt;botonBuscar, &amp;<span class="tipo">QPushButton</span>::click);
+connect(ui-&gt;botonBuscar, &amp;<span class="tipo">QPushButton</span>::clicked, <span class="clave">this</span>, [<span class="clave">this</span>]() {
+    <span class="clave">const</span> <span class="tipo">QString</span> palabra = ui-&gt;entrada-&gt;text().trimmed();
+    <span class="clave">if</span> (palabra.isEmpty()) {
+        ui-&gt;estado-&gt;setText(tr(<span class="cadena">"Escribe una palabra."</span>));
+        <span class="clave">return</span>;
+    }
+    ui-&gt;editor-&gt;moveCursor(<span class="tipo">QTextCursor</span>::Start);
+    <span class="clave">bool</span> existe = ui-&gt;editor-&gt;find(palabra);
+    ui-&gt;estado-&gt;setText(existe ? tr(<span class="cadena">"Texto encontrado"</span>) : tr(<span class="cadena">"Sin resultados"</span>));
+});</code></pre>
+                        </div>
+                        <p>Incluye <code>&lt;QTextCursor&gt;</code> al principio del archivo. Cada búsqueda comienza al principio del texto.</p>
+                    </details>
+                    <p>Una señal puede activar varios métodos y transportar datos. Por ejemplo, <code>valueChanged(int)</code> entrega un entero que otro control recibe mediante <code>setValue(int)</code>. Lo practicarás con el <a href="#rgb">selector RGB</a>. Para crear una señal propia, declárala en <code>signals:</code> y lánzala con <code>emit</code>. El código de la señal lo genera <code>moc</code>.</p>
+                </section>
+
+                <section id="recursos">
+                    <p class="etiqueta">04 / Mantenimiento</p>
+                    <h2>Recursos, estilos y depuración</h2>
+                    <h3>Añade un icono al botón</h3>
+                    <p>Este paso es opcional. Crea la carpeta <code>imagenes</code> junto al archivo <code>.pro</code> y guarda dentro una imagen PNG llamada <code>lupa.png</code>. Añade un archivo de recursos de Qt llamado <code>recursos.qrc</code> en la raíz del proyecto.</p>
+                    <div class="codigo">
+                        <div class="titulo">recursos.qrc</div>
+                        <pre tabindex="0"><code>&lt;RCC&gt;
+    &lt;qresource prefix=<span class="cadena">"/iconos"</span>&gt;
+        &lt;file alias=<span class="cadena">"buscar.png"</span>&gt;imagenes/lupa.png&lt;/file&gt;
+    &lt;/qresource&gt;
+&lt;/RCC&gt;</code></pre>
+                    </div>
+                    <p>Comprueba que el <code>.pro</code> contiene <code>RESOURCES += recursos.qrc</code> una sola vez. Al compilar, <code>rcc</code> integra la imagen en la aplicación. La ruta interna combina <code>:</code>, el prefijo y el alias. Reparte las dos instrucciones siguientes entre los lugares indicados.</p>
+                    <div class="codigo">
+                        <div class="titulo">Icono del botón</div>
+                        <pre tabindex="0"><code><span class="clave">#include</span> &lt;<span class="tipo">QIcon</span>&gt;  <span class="nota">// Al inicio de mainwindow.cpp</span>
+
+<span class="nota">// En el constructor, después de setupUi:</span>
+ui-&gt;botonBuscar-&gt;setIcon(<span class="tipo">QIcon</span>(<span class="cadena">":/iconos/buscar.png"</span>));</code></pre>
+                    </div>
+                    <p>Ejecuta qmake y recompila. El botón mostrará la lupa aunque ejecutes el programa desde otro directorio.</p>
+                    <p>También puedes hacerlo desde el editor de recursos. Abre el <code>.qrc</code>, pulsa <em>Add Prefix</em>, escribe <code>/iconos</code> y usa <em>Add Files</em> para incluir la imagen. Asigna el alias <code>buscar.png</code>. En Designer, abre la propiedad <code>icon</code> del botón y elige <em>Choose Resource</em> para usar la imagen incrustada.</p>
+                    <h3>Personaliza el buscador con QSS</h3>
+                    <p>Qt Style Sheets utiliza selectores parecidos a los de CSS. Crea <code>tema.qss</code> junto al archivo de proyecto. El primer selector afecta a todos los botones. El segundo identifica uno mediante su <code>objectName</code>, que también puedes asignar con <code>setObjectName()</code>.</p>
+                    <div class="codigo">
+                        <div class="titulo">tema.qss</div>
+                        <pre tabindex="0"><code><span class="tipo">QPushButton</span> {
+    padding: 8px 14px;
+    border-radius: 5px;
+}
+<span class="tipo">QPushButton</span>#botonBuscar {
+    background-color: #007956;
+    color: white;
+}
+<span class="tipo">QPushButton</span>#botonBuscar:hover {
+    background-color: #00563e;
+}</code></pre>
+                    </div>
+                    <p>En el mismo <code>recursos.qrc</code>, crea el prefijo <code>/estilos</code> y añade <code>tema.qss</code>. Incluye <code>&lt;QFile&gt;</code> al principio de <code>main.cpp</code>. Entre la creación de <code>app</code> y la de <code>ventana</code>, carga el archivo.</p>
+                    <div class="codigo">
+                        <div class="titulo">main.cpp · Cargar el tema</div>
+                        <pre tabindex="0"><code><span class="tipo">QFile</span> tema(<span class="cadena">":/estilos/tema.qss"</span>);
+<span class="clave">if</span> (tema.open(<span class="tipo">QIODevice</span>::ReadOnly | <span class="tipo">QIODevice</span>::Text)) {
+    app.setStyleSheet(<span class="tipo">QString</span>::fromUtf8(tema.readAll()));
+}</code></pre>
+                    </div>
+                    <p>Ejecuta el programa y pasa el ratón sobre Buscar. Debe oscurecerse. Para un cambio puntual puedes aplicar el estilo desde el constructor de la ventana con <code>ui-&gt;estado-&gt;setStyleSheet("color: #007956;");</code>.</p>
+                    <h3>Localiza los errores frecuentes</h3>
+                    <p>Empieza por el primer error de <em>Compile Output</em>. Si el programa compila pero se cierra, coloca un punto de interrupción con <kbd>F9</kbd> y depura con <kbd>F5</kbd>. También puedes pulsar junto al número de línea. Usa <kbd>F10</kbd> para avanzar sin entrar en una llamada y <kbd>F11</kbd> para entrar en la función. Detente después de <code>setupUi(this)</code> e inspecciona los controles de la ventana.</p>
+                    <details>
+                        <summary>El enlazador informa de «undefined reference to vtable»</summary>
+                        <p>Comprueba <code>Q_OBJECT</code>, la entrada de la cabecera en <code>HEADERS</code> y las definiciones de los métodos, incluido el destructor. El compilador de metaobjetos <code>moc</code> debe generar <code>moc_mainwindow.cpp</code>. Vuelve a ejecutar qmake, limpia y reconstruye el proyecto.</p>
+                    </details>
+                    <details>
+                        <summary>La ventana se cierra al acceder a ui</summary>
+                        <p>Detente en el constructor. Comprueba que <code>ui</code> se inicializa en la lista de inicialización y que <code>setupUi(this)</code> se ejecuta antes del primer acceso a un control. Si falta un miembro al compilar, revisa su <code>objectName</code> y vuelve a generar el formulario.</p>
+                    </details>
+                    <details>
+                        <summary>El botón aparece sin icono</summary>
+                        <p>Verifica la ruta del PNG respecto al archivo de recursos y las mayúsculas del alias. Evalúa <code>QFile::exists(":/iconos/buscar.png")</code> en el código tras incluir <code>&lt;QFile&gt;</code>. Si devuelve falso, revisa el prefijo, el alias y la variable <code>RESOURCES</code>.</p>
+                    </details>
+                </section>
+
+                <section id="acciones">
+                    <p class="etiqueta">05 / Ventana principal</p>
+                    <h2>Menús y barras de herramientas</h2>
+                    <p>Vamos a añadir la orden <strong>Limpiar</strong> al buscador. Una <code>QAction</code> reúne el texto, el icono, el atajo y el estado de una orden. Si colocas la misma acción en el menú y en la barra, ambas entradas ejecutarán el mismo método.</p>
+                    <ol>
+                        <li>Abre <code>mainwindow.ui</code> en Designer. Si faltan las barras, haz clic derecho sobre <code>MainWindow</code> y usa <em>Create Menu Bar</em> y <em>Add Tool Bar</em>.</li>
+                        <li>En <em>Type Here</em> escribe «Editar». En <em>Action Editor → New Action</em>, crea «Limpiar» con <code>objectName</code> igual a <code>actionLimpiar</code>. Activa <code>enabled</code>, asigna el atajo <kbd>Ctrl+L</kbd> y, si quieres, elige un icono de los recursos.</li>
+                        <li>Arrastra la acción desde el editor al menú Editar y después a la barra de herramientas. Guarda el formulario.</li>
+                        <li>En <code>mainwindow.h</code>, debajo de <code>private slots:</code>, añade <code>void on_actionLimpiar_triggered();</code>. Define el método al final de <code>mainwindow.cpp</code>.</li>
+                    </ol>
+                    <div class="codigo">
+                        <div class="titulo">mainwindow.cpp · Acción Limpiar</div>
+                        <pre tabindex="0"><code><span class="clave">void</span> MainWindow::on_actionLimpiar_triggered()
+{
+    ui-&gt;entrada-&gt;clear();
+    ui-&gt;estado-&gt;clear();
+    ui-&gt;entrada-&gt;setFocus();
+}</code></pre>
+                    </div>
+                    <aside>
+                        <h3>¿Por qué funciona sin otro connect?</h3>
+                        <p>El código generado por <code>setupUi</code> llama a <code>QMetaObject::connectSlotsByName</code>. El patrón <code>on_nombreDelObjeto_señal()</code> enlaza el slot con <code>triggered</code>. Si añades además una conexión manual, podrías ejecutar el método dos veces.</p>
+                    </aside>
+                    <p>Escribe un término y prueba el menú, el botón de la barra y el atajo. Los tres deben vaciar el campo y el mensaje sin borrar el documento.</p>
+                </section>
+
+                <section id="eventos">
+                    <p class="etiqueta">06 / Entrada del usuario</p>
+                    <h2>Ratón y teclado</h2>
+                    <p>Para saber que se ha pulsado Buscar basta con <code>clicked</code>. Para dibujar necesitas saber dónde empezó el trazo, cómo se movió el puntero y cuándo se soltó el botón. Qt entrega estos datos al widget mediante eventos.</p>
+                    <dl>
+                        <dt>Pulsar y soltar</dt><dd><code>mousePressEvent</code> y <code>mouseReleaseEvent</code> reciben un <code>QMouseEvent</code>. Consulta <code>button()</code> para saber qué botón cambió y <code>pos()</code> para leer la posición local en Qt 5.</dd>
+                        <dt>Mover</dt><dd>En <code>mouseMoveEvent</code>, <code>buttons()</code> indica qué botones siguen pulsados. Usa <code>setMouseTracking(true)</code> si necesitas detectar movimiento sin pulsar.</dd>
+                        <dt>Escribir</dt><dd><code>keyPressEvent</code> y <code>keyReleaseEvent</code> reciben un <code>QKeyEvent</code>. Consulta <code>key()</code> para identificar una tecla y <code>modifiers()</code> para detectar Ctrl o Mayús.</dd>
+                    </dl>
+                    <p>Estos métodos virtuales se sobrescriben con <code>override</code>. Qt los llama directamente. Para recibir el teclado, el widget necesita el foco. <code>Qt::StrongFocus</code> permite obtenerlo con Tab o con un clic. Delega en la clase base los eventos que no quieras gestionar.</p>
+                </section>
+
+                <section id="widgets">
+                    <p class="etiqueta">07 / Interfaces avanzadas</p>
+                    <h2>Crea un lienzo interactivo</h2>
+                    <p>Un widget propio puede heredar de <code>QWidget</code> o ampliar otro control. Crea un proyecto independiente de Qt Widgets llamado <strong>Lienzo</strong>. Añade una cabecera <code>lienzo.h</code> al proyecto y comprueba que figura en <code>HEADERS</code>.</p>
+                    <div class="codigo">
+                        <div class="titulo">lienzo.h</div>
+                        <pre tabindex="0"><code><span class="clave">#pragma</span> once
+<span class="clave">#include</span> &lt;<span class="tipo">QWidget</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QMouseEvent</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QKeyEvent</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QPainter</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QImage</span>&gt;
+
+<span class="clave">class</span> Lienzo : <span class="clave">public</span> <span class="tipo">QWidget</span>
+{
+    <span class="tipo">QImage</span> imagen{500, 300, <span class="tipo">QImage</span>::Format_RGB32};
+    <span class="tipo">QPoint</span> anterior;
+
+<span class="clave">public</span>:
+    <span class="clave">explicit</span> Lienzo(<span class="tipo">QWidget</span> *padre = <span class="clave">nullptr</span>) : <span class="tipo">QWidget</span>(padre)
+    {
+        setFixedSize(imagen.size());
+        setFocusPolicy(<span class="tipo">Qt</span>::StrongFocus);
+        imagen.fill(<span class="tipo">Qt</span>::white);
+    }
+
+<span class="clave">protected</span>:
+    <span class="clave">void</span> mousePressEvent(<span class="tipo">QMouseEvent</span> *e) <span class="clave">override</span>
+    {
+        <span class="clave">if</span> (e-&gt;button() == <span class="tipo">Qt</span>::LeftButton) {
+            anterior = e-&gt;pos();
+            setFocus();
+        } <span class="clave">else</span> {
+            <span class="tipo">QWidget</span>::mousePressEvent(e);
+        }
+    }
+
+    <span class="clave">void</span> mouseMoveEvent(<span class="tipo">QMouseEvent</span> *e) <span class="clave">override</span>
+    {
+        <span class="clave">if</span> (e-&gt;buttons() &amp; <span class="tipo">Qt</span>::LeftButton) {
+            <span class="tipo">QPainter</span> pincel(&amp;imagen);
+            pincel.drawLine(anterior, e-&gt;pos());
+            anterior = e-&gt;pos();
+            update();
+        } <span class="clave">else</span> {
+            <span class="tipo">QWidget</span>::mouseMoveEvent(e);
+        }
+    }
+
+    <span class="clave">void</span> keyPressEvent(<span class="tipo">QKeyEvent</span> *e) <span class="clave">override</span>
+    {
+        <span class="clave">if</span> (e-&gt;key() == <span class="tipo">Qt</span>::Key_Escape) {
+            imagen.fill(<span class="tipo">Qt</span>::white);
+            update();
+        } <span class="clave">else</span> {
+            <span class="tipo">QWidget</span>::keyPressEvent(e);
+        }
+    }
+
+    <span class="clave">void</span> paintEvent(<span class="tipo">QPaintEvent</span> *) <span class="clave">override</span>
+    {
+        <span class="tipo">QPainter</span> pincel(<span class="clave">this</span>);
+        pincel.drawImage(0, 0, imagen);
+    }
+};</code></pre>
+                    </div>
+                    <p><code>QImage</code> conserva los píxeles aunque otra ventana tape el lienzo. <code>QPainter</code> une cada posición con la anterior y <code>update()</code> solicita un repintado. Al soltar el botón, la condición de movimiento deja de cumplirse.</p>
+                    <h3>Dos formas de mostrarlo</h3>
+                    <p><strong>Desde C++.</strong> Sustituye el <code>main.cpp</code> del proyecto Lienzo por este ejemplo. La distribución coloca el lienzo y el botón en una columna y la ventana se encarga de destruirlos.</p>
+                    <div class="codigo">
+                        <div class="titulo">Lienzo · main.cpp</div>
+                        <pre tabindex="0"><code><span class="clave">#include</span> &lt;<span class="tipo">QApplication</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QPushButton</span>&gt;
+<span class="clave">#include</span> &lt;<span class="tipo">QVBoxLayout</span>&gt;
+<span class="clave">#include</span> <span class="cadena">"lienzo.h"</span>
+
+<span class="clave">int</span> main(<span class="clave">int</span> argc, <span class="clave">char</span> *argv[])
+{
+    <span class="tipo">QApplication</span> app(argc, argv);
+    <span class="tipo">QWidget</span> ventana;
+    <span class="clave">auto</span> columna = <span class="clave">new</span> <span class="tipo">QVBoxLayout</span>(&amp;ventana);
+    <span class="clave">auto</span> salir = <span class="clave">new</span> <span class="tipo">QPushButton</span>(<span class="cadena">"Salir"</span>);
+    columna-&gt;addWidget(<span class="clave">new</span> Lienzo);
+    columna-&gt;addWidget(salir);
+    <span class="tipo">QObject</span>::connect(salir, &amp;<span class="tipo">QPushButton</span>::clicked,
+                     &amp;ventana, &amp;<span class="tipo">QWidget</span>::close);
+    ventana.show();
+    <span class="clave">return</span> app.exec();
+}</code></pre>
+                    </div>
+                    <p><strong>Desde Designer.</strong> Conserva el <code>main.cpp</code> original del asistente en lugar del anterior. Arrastra un QWidget al área central, abre <em>Promote to…</em>, escribe <code>Lienzo</code> y <code>lienzo.h</code>, pulsa <em>Add</em> y después <em>Promote</em>. Aplica una distribución al área central y compila.</p>
+                    <details>
+                        <summary>Ampliación · Guardar el dibujo en PNG</summary>
+                        <p>Incluye <code>&lt;QFileDialog&gt;</code> y <code>&lt;QMessageBox&gt;</code> en la cabecera. Añade este método público a Lienzo. Puedes llamarlo desde un botón Guardar conectado a <code>&amp;Lienzo::guardar</code>.</p>
+                        <div class="codigo">
+                        <div class="titulo">lienzo.h · Método público</div>
+                        <pre tabindex="0"><code><span class="clave">void</span> guardar()
+{
+    <span class="tipo">QString</span> ruta = <span class="tipo">QFileDialog</span>::getSaveFileName(
+        <span class="clave">this</span>, <span class="cadena">"Guardar dibujo"</span>, <span class="cadena">"dibujo.png"</span>, <span class="cadena">"PNG (*.png)"</span>);
+    <span class="clave">if</span> (ruta.isEmpty()) <span class="clave">return</span>;
+    <span class="clave">if</span> (!imagen.save(ruta, <span class="cadena">"PNG"</span>)) {
+        <span class="tipo">QMessageBox</span>::warning(<span class="clave">this</span>, <span class="cadena">"Error"</span>, <span class="cadena">"No se pudo guardar."</span>);
+    }
+}</code></pre>
+                    </div>
+                    </details>
+                    <p><strong>Prueba:</strong> arrastra el ratón, suelta el botón y mueve el puntero. El trazo debe detenerse. Pulsa Escape con el foco en el lienzo y comprueba que vuelve a quedar en blanco.</p>
+                </section>
+
+                <section id="ejercicios">
+                    <p class="etiqueta">08 / Práctica</p>
+                    <h2>Tres ejercicios de Qt Widgets</h2>
+                    <p>Crea un proyecto de tipo Qt Widgets Application con <code>QMainWindow</code> para cada reto. Diseña los controles en Designer y utiliza los nombres indicados. Intenta resolverlos antes de abrir la solución. Los fragmentos van después de <code>ui-&gt;setupUi(this);</code> en el constructor.</p>
+                    <h3 id="reloj">1. Ajusta la hora con dos diales</h3>
+                    <figure class="muestra">
+                        <div class="reloj"><span>10</span> : <span>45</span></div>
+                        <figcaption>Horas y minutos · Ventana fija de 350 × 300 píxeles</figcaption>
+                    </figure>
+                    <p>Coloca dos <code>QDial</code> llamados <code>horas</code> y <code>minutos</code> debajo de dos <code>QLCDNumber</code> llamados <code>lcdHoras</code> y <code>lcdMinutos</code>. Añade las etiquetas y un botón <code>salir</code>. Impide que el usuario cambie el tamaño de la ventana.</p>
+                    <details>
+                        <summary>Pista y solución · De la señal a la pantalla</summary>
+                        <p>El dial emite un entero y la pantalla lo recibe en <code>display</code>. Con una función lambda puedes elegir la versión de <code>display</code> que acepta un entero.</p>
+                        <div class="codigo">
+                        <div class="titulo">Reloj · Constructor</div>
+                        <pre tabindex="0"><code>setFixedSize(350, 300);
+ui-&gt;horas-&gt;setRange(0, 23);
+ui-&gt;minutos-&gt;setRange(0, 59);
+connect(ui-&gt;horas, &amp;<span class="tipo">QDial</span>::valueChanged, <span class="clave">this</span>, [<span class="clave">this</span>](<span class="clave">int</span> h) {
+    ui-&gt;lcdHoras-&gt;display(h);
+});
+connect(ui-&gt;minutos, &amp;<span class="tipo">QDial</span>::valueChanged, <span class="clave">this</span>, [<span class="clave">this</span>](<span class="clave">int</span> m) {
+    ui-&gt;lcdMinutos-&gt;display(m);
+});
+connect(ui-&gt;salir, &amp;<span class="tipo">QPushButton</span>::clicked, <span class="clave">this</span>, &amp;<span class="tipo">QWidget</span>::close);
+ui-&gt;horas-&gt;setValue(10);
+ui-&gt;minutos-&gt;setValue(45);</code></pre>
+                    </div>
+                        <p>Comprueba que puedes llegar a 23 y 59, pero nunca a 24 o 60.</p>
+                    </details>
+
+                    <h3 id="texto">2. Corta y pega un texto</h3>
+                    <p>Coloca un <code>QTextEdit</code> llamado <code>origen</code> arriba y un <code>QLabel</code> llamado <code>destino</code> debajo. A la derecha, añade los botones <code>cortar</code>, <code>pegar</code> y <code>salir</code>. Usa una cuadrícula y un espaciador vertical para mantener Salir abajo al redimensionar.</p>
+                    <details>
+                        <summary>Pista y solución · Usar el portapapeles</summary>
+                        <p>Incluye <code>&lt;QApplication&gt;</code> y <code>&lt;QClipboard&gt;</code> al principio de <code>mainwindow.cpp</code>. Selecciona todo antes de cortar y muestra el contenido del portapapeles como texto plano.</p>
+                        <div class="codigo">
+                        <div class="titulo">Cortar y pegar · Constructor</div>
+                        <pre tabindex="0"><code>ui-&gt;destino-&gt;setTextFormat(<span class="tipo">Qt</span>::PlainText);
+ui-&gt;destino-&gt;setWordWrap(true);
+connect(ui-&gt;cortar, &amp;<span class="tipo">QPushButton</span>::clicked, <span class="clave">this</span>, [<span class="clave">this</span>]() {
+    ui-&gt;origen-&gt;selectAll();
+    ui-&gt;origen-&gt;cut();
+});
+connect(ui-&gt;pegar, &amp;<span class="tipo">QPushButton</span>::clicked, <span class="clave">this</span>, [<span class="clave">this</span>]() {
+    ui-&gt;destino-&gt;setText(<span class="tipo">QApplication</span>::clipboard()-&gt;text());
+});
+connect(ui-&gt;salir, &amp;<span class="tipo">QPushButton</span>::clicked, <span class="clave">this</span>, &amp;<span class="tipo">QWidget</span>::close);</code></pre>
+                    </div>
+                        <p>Escribe dos líneas. Al cortar, el editor debe quedar vacío. Al pegar, las dos líneas deben aparecer debajo, incluso si reduces el ancho de la ventana.</p>
+                    </details>
+
+                    <h3 id="rgb">3. Construye un selector RGB</h3>
+                    <figure class="muestra">
+                        <div class="color-rgb"></div>
+                        <figcaption>Resultado de referencia · Rojo 255 · Verde 60 · Azul 0</figcaption>
+                    </figure>
+                    <p>Añade un <code>QFrame</code> llamado <code>Color_Frame</code> y tres filas con un <code>QSlider</code> horizontal y un <code>QSpinBox</code> en cada una. Nombra los deslizadores <code>rojo</code>, <code>verde</code> y <code>azul</code>. Llama a las cajas <code>valorR</code>, <code>valorG</code> y <code>valorB</code>.</p>
+                    <p>Asigna a los seis controles el intervalo de 0 a 255. Usa una cuadrícula y haz que el marco ocupe todas las columnas. Al ampliar la ventana, el marco debe crecer y las filas deben seguir alineadas.</p>
+                    <details>
+                        <summary>Pista y solución · Sincronizar y actualizar la paleta</summary>
+                        <p>Incluye <code>&lt;QColor&gt;</code> y <code>&lt;QPalette&gt;</code>. Declara <code>void actualizarColor();</code> en <code>private slots:</code> de la cabecera. Define el método en <code>mainwindow.cpp</code>, fuera del constructor.</p>
+                        <div class="codigo">
+                        <div class="titulo">mainwindow.cpp · Slot de color</div>
+                        <pre tabindex="0"><code><span class="clave">void</span> MainWindow::actualizarColor()
+{
+    <span class="tipo">QColor</span> color(ui-&gt;rojo-&gt;value(), ui-&gt;verde-&gt;value(),
+                 ui-&gt;azul-&gt;value());
+    <span class="tipo">QPalette</span> paleta = ui-&gt;Color_Frame-&gt;palette();
+    paleta.setColor(<span class="tipo">QPalette</span>::Window, color);
+    ui-&gt;Color_Frame-&gt;setAutoFillBackground(true);
+    ui-&gt;Color_Frame-&gt;setPalette(paleta);
+}</code></pre>
+                    </div>
+                        <p>En el constructor, conecta cada pareja en los dos sentidos. <code>QOverload</code> selecciona la señal que transmite un entero. Cuando el valor ya coincide, el control no vuelve a emitir la señal.</p>
+                        <div class="codigo">
+                        <div class="titulo">Selector RGB · Constructor</div>
+                        <pre tabindex="0"><code><span class="clave">auto</span> vincular = [<span class="clave">this</span>](<span class="tipo">QSlider</span> *barra, <span class="tipo">QSpinBox</span> *caja) {
+    connect(barra, &amp;<span class="tipo">QSlider</span>::valueChanged, caja, &amp;<span class="tipo">QSpinBox</span>::setValue);
+    connect(caja, <span class="tipo">QOverload</span>&lt;<span class="clave">int</span>&gt;::of(&amp;<span class="tipo">QSpinBox</span>::valueChanged),
+            barra, &amp;<span class="tipo">QSlider</span>::setValue);
+    connect(barra, &amp;<span class="tipo">QSlider</span>::valueChanged,
+            <span class="clave">this</span>, &amp;MainWindow::actualizarColor);
+    caja-&gt;setValue(barra-&gt;value());
+};
+vincular(ui-&gt;rojo, ui-&gt;valorR);
+vincular(ui-&gt;verde, ui-&gt;valorG);
+vincular(ui-&gt;azul, ui-&gt;valorB);
+actualizarColor();</code></pre>
+                    </div>
+                        <p>Prueba el negro (0, 0, 0), el blanco (255, 255, 255) y el naranja de referencia (255, 60, 0). Edita una caja y mueve un deslizador para comprobar ambos sentidos.</p>
+                    </details>
+                    <a class="boton" href="galeria.html">Comparar resultados en la galería →</a>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="ancho barra">
+            <small>© Jeremy Mamani Condori · Qt C++ Hub</small>
+            <address><a href="https://github.com/Thechunguito">Jeremy en GitHub ↗</a></address>
+            <a href="https://doc.qt.io/archives/qt-5.15/">Documentación de Qt 5 ↗</a>
+            <a href="#inicio">Volver arriba ↑</a>
+        </div>
+    </footer>
+</body>
+</html>

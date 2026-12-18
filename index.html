@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interfaces con Qt 5 y C++ | Qt C++ Hub</title>
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body id="inicio">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header>
+        <div class="ancho barra">
+            <a class="marca" href="index.html"><span>Qt</span> C++ Hub</a>
+            <nav class="menu" aria-label="Navegación principal">
+                <a href="index.html" aria-current="page">Inicio</a>
+                <a href="componentes.html">Componentes</a>
+                <a href="tutorial.html">Tutorial</a>
+                <a href="galeria.html">Galería</a>
+                <a href="enlaces.html">Enlaces</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenido">
+        <div class="portada">
+            <div class="ancho presentacion">
+                <div>
+                    <p class="etiqueta">Guía práctica · Qt Widgets</p>
+                    <h1>Interfaces con <span>Qt 5 y C++</span></h1>
+                    <p>Aprende a diseñar ventanas en Qt Designer y a conectar sus controles con C++. Empieza con un botón y termina creando tu propio selector de color.</p>
+                    <a class="boton" href="tutorial.html#entorno">Empezar el tutorial →</a>
+                </div>
+                <a class="portada-imagen" href="tutorial.html#rgb">
+                    <img src="imagenes/rgb.png" width="1000" height="668" alt="Ir al ejercicio del selector RGB de Qt con los valores 54, 214 y 163">
+                </a>
+            </div>
+        </div>
+        <div class="ancho guia">
+            <aside class="indice">
+                <p class="etiqueta">Accesos rápidos</p>
+                <a href="componentes.html">Catálogo de widgets</a>
+                <a href="tutorial.html#diseno">Diseño de ventanas</a>
+                <a href="tutorial.html#ejercicios">Ejercicios resueltos</a>
+                <a href="galeria.html">Galería de interfaces</a>
+            </aside>
+            <article>
+                <section id="introduccion">
+                    <p class="etiqueta">Punto de partida</p>
+                    <h2>¿Qué es Qt?</h2>
+                    <p>Qt es un conjunto de bibliotecas de C++ para crear aplicaciones multiplataforma. Nació en Trolltech en los años noventa y hoy lo mantiene The Qt Company. Se distribuye con licencias de código abierto y comerciales.</p>
+                    <p>Una interfaz gráfica reúne controles llamados <strong>widgets</strong>. En un buscador de texto hay un campo de entrada, un botón, una zona de texto y una etiqueta de estado. Cada pieza tiene una función. Los módulos de Qt aportan las clases necesarias para que trabajen juntas.</p>
+                    <dl>
+                        <dt>Qt Core</dt><dd>Gestiona objetos, eventos, texto y archivos. <code>QString</code> guarda la palabra que buscas.</dd>
+                        <dt>Qt GUI</dt><dd>Representa colores, imágenes y eventos de entrada. <code>QPainter</code> permite dibujar.</dd>
+                        <dt>Qt Widgets</dt><dd>Proporciona ventanas, botones, editores y distribuciones. Otros módulos de Qt permiten trabajar con redes, bases de datos y XML.</dd>
+                    </dl>
+                    <h3>Del diseño a la aplicación</h3>
+                    <div class="ruta">
+                        <a href="tutorial.html#entorno"><strong>01 · Creator</strong>Prepara el proyecto</a>
+                        <a href="tutorial.html#diseno"><strong>02 · Designer</strong>Dibuja la ventana</a>
+                        <a href="tutorial.html#logica"><strong>03 · C++</strong>Conecta los controles</a>
+                    </div>
+                    <p>Con <strong>Qt Assistant</strong> puedes consultar las clases de la documentación instalada. En Qt Creator, coloca el cursor sobre <code>QPushButton</code> y pulsa <kbd>F1</kbd>. Localiza la señal <code>clicked</code> y comprueba qué parámetro proporciona.</p>
+                </section>
+            </article>
+        </div>
+    </main>
+    <footer>
+        <div class="ancho barra">
+            <small>© Jeremy Mamani Condori · Qt C++ Hub</small>
+            <address><a href="https://github.com/Thechunguito">Jeremy en GitHub ↗</a></address>
+            <a href="https://doc.qt.io/archives/qt-5.15/">Documentación de Qt 5 ↗</a>
+            <a href="#inicio">Volver arriba ↑</a>
+        </div>
+    </footer>
+</body>
+</html>

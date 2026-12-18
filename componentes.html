@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Componentes | Qt C++ Hub</title>
+    <link rel="stylesheet" href="estils.css">
+</head>
+<body id="inicio">
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header>
+        <div class="ancho barra">
+            <a class="marca" href="index.html"><span>Qt</span> C++ Hub</a>
+            <nav class="menu" aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="componentes.html" aria-current="page">Componentes</a>
+                <a href="tutorial.html">Tutorial</a>
+                <a href="galeria.html">Galería</a>
+                <a href="enlaces.html">Enlaces</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenido">
+        <div class="ancho pagina">
+            <p class="etiqueta">Catálogo de Qt Widgets</p>
+            <h1>Componentes de una interfaz</h1>
+            <p>Prueba los controles del navegador para entender su función. Cada ficha indica cómo se llama el widget equivalente en Qt y qué señal o método puedes usar en C++.</p>
+            <div class="fichas">
+                <article>
+                    <div class="control"><a class="boton" href="tutorial.html#acciones">Ver acciones →</a></div>
+                    <h2>QPushButton</h2>
+                    <p>Ejecuta una acción al pulsarlo. Conecta <code>clicked()</code> con el método que debe responder.</p>
+                </article>
+                <article>
+                    <div class="control"><input type="range" min="0" max="255" value="163" aria-label="Canal azul entre 0 y 255"></div>
+                    <h2>QSlider</h2>
+                    <p>Ajusta un valor dentro de un intervalo. El selector RGB recibe <code>valueChanged(int)</code> al desplazar cada canal.</p>
+                </article>
+                <article>
+                    <div class="control"><select aria-label="Distribución"><option>Horizontal</option><option>Vertical</option><option>Cuadrícula</option></select></div>
+                    <h2>QComboBox</h2>
+                    <p>Permite elegir una opción de una lista. Lee <code>currentText()</code> para recuperar la selección.</p>
+                </article>
+                <article>
+                    <div class="control"><input aria-label="Ejemplo de entrada" placeholder="Escribe una palabra"></div>
+                    <h2>QLineEdit</h2>
+                    <p>Recoge una sola línea. Al pulsar Intro emite <code>returnPressed()</code>, útil para iniciar una búsqueda.</p>
+                </article>
+                <article>
+                    <div class="control"><textarea rows="3" aria-label="Ejemplo de editor">Edita este texto y añade una línea.</textarea></div>
+                    <h2>QTextEdit</h2>
+                    <p>Edita párrafos completos. Obtén el contenido con <code>toPlainText()</code> o busca una palabra con <code>find()</code>.</p>
+                </article>
+                <article>
+                    <div class="control"><span class="estado">✓ Archivo guardado</span></div>
+                    <h2>QLabel</h2>
+                    <p>Muestra texto o imágenes. Usa <code>setText()</code> para informar del resultado de una acción.</p>
+                </article>
+            </div>
+            <aside>
+                <h2>¿Designer o C++?</h2>
+                <p>Para organizar los controles visualmente, empieza por <a href="tutorial.html#diseno">Qt Designer</a>. Para crear un componente personalizado y dibujar en él, sigue el ejemplo del <a href="tutorial.html#widgets">lienzo en C++</a>.</p>
+            </aside>
+        </div>
+    </main>
+    <footer>
+        <div class="ancho barra">
+            <small>© Jeremy Mamani Condori · Qt C++ Hub</small>
+            <address><a href="https://github.com/Thechunguito">Jeremy en GitHub ↗</a></address>
+            <a href="https://doc.qt.io/archives/qt-5.15/">Documentación de Qt 5 ↗</a>
+            <a href="#inicio">Volver arriba ↑</a>
+        </div>
+    </footer>
+</body>
+</html>
